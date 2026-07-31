@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Jost:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#B3121C;--paper:#FBF6EF;--card:#FFFFFF;--line:#EADFD2;--ink:#17110F;--muted:#6E635B;--pad:16px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{color:#17110F}
+button{font-family:inherit;color:inherit}
+input{font-family:inherit}
+::selection{background:var(--accent);color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(24px) scale(.99)}to{opacity:1;transform:none}}
+@keyframes panelIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes kenburns{from{transform:scale(1.04)}to{transform:scale(1.15)}}
+@keyframes emberPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes sweep{from{transform:translateX(-120%)}to{transform:translateX(240%)}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:radial-gradient(900px 420px at 50% -6%,rgba(179,18,28,.09),transparent 62%),var(--paper);padding-bottom:0">
+<div style="max-width:430px;margin:0 auto;position:relative">
+
+<header style="position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;background:#0A0A0B;border-bottom:0">
+<img src="uploads/The-Adress-logo-wit.png" alt="The Address" style="height:36px;width:auto;display:block">
+<div style="display:flex;gap:8px;align-items:center">
+<div style="display:flex;align-items:center;gap:1px;padding:2px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06)">
+<sc-if value="{{ isNL }}" hint-placeholder-val="{{ true }}">
+<span style="padding:6px 9px;border-radius:99px;background:var(--accent);color:#fff;font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.14em">NL</span>
+<button onClick="{{ setEN }}" style="border:0;background:transparent;padding:6px 9px;border-radius:99px;color:rgba(255,255,255,.65);font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.14em;cursor:pointer;transition:color .2s" style-hover="color:#fff">EN</button>
+</sc-if>
+<sc-if value="{{ isEN }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ setNL }}" style="border:0;background:transparent;padding:6px 9px;border-radius:99px;color:rgba(255,255,255,.65);font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.14em;cursor:pointer;transition:color .2s" style-hover="color:#fff">NL</button>
+<span style="padding:6px 9px;border-radius:99px;background:var(--accent);color:#fff;font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.14em">EN</span>
+</sc-if>
+</div>
+<a href="https://adresrestaurant.nl/reserveer-een-tafel/" target="_blank" style="font-family:Oswald,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--accent);padding:10px 14px;border-radius:99px;box-shadow:0 10px 20px -12px rgba(179,18,28,.9);transition:all .25s" style-hover="background:#fff;color:#0A0A0B">{{ t.book }}</a>
+</div>
+</header>
+
+<section style="position:relative;margin:0;overflow:hidden;isolation:isolate">
+<div style="position:absolute;inset:0;overflow:hidden">
+<video ref="{{ heroVideo }}" src="uploads/Restaurant_menu_video_montage_202608010124.mp4" autoPlay="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" poster="https://adresrestaurant.nl/wp-content/uploads/2023/12/the-address-slotermeerlaan-amsterdam.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
+</div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,17,15,.28) 0%,rgba(23,17,15,.42) 45%,rgba(23,17,15,.9) 100%)"></div>
+<div style="position:relative;padding:62px 22px 24px">
+<div style="display:inline-flex;align-items:center;gap:9px;background:var(--accent);padding:8px 13px;border-radius:3px;margin-bottom:16px">
+<span style="width:6px;height:6px;border-radius:99px;background:#fff;animation:emberPulse 2.4s ease-in-out infinite"></span>
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#fff">Amsterdam · Slotermeerlaan 111</span>
+</div>
+<h1 style="margin:0;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:46px;line-height:1;letter-spacing:.01em;text-transform:uppercase;color:#FFFDF9;text-shadow:0 2px 24px rgba(0,0,0,.4)">{{ t.heroLine1 }}<br>{{ t.heroLine2 }}</h1>
+<p style="margin:14px 0 0;max-width:33ch;font-size:14.5px;line-height:1.55;color:rgba(255,253,249,.82)">{{ t.heroBody }}</p>
+</div>
+</section>
+
+<div style="margin:16px 14px 0">
+<div style="display:flex;align-items:center;gap:11px;padding:13px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 18px -16px rgba(23,17,15,.5)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3121C" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+<input value="{{ query }}" onInput="{{ onQuery }}" placeholder="{{ t.search }}" style="flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font-size:15px">
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ clearQuery }}" style="border:0;background:rgba(23,17,15,.07);border-radius:99px;width:22px;height:22px;line-height:1;cursor:pointer;font-size:13px;color:var(--muted)">×</button>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}">
+<section style="padding:18px 14px 0;animation:fadeIn .3s both">
+<p style="margin:0 0 10px;font-family:Oswald,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)">{{ resultLabel }}</p>
+<div style="border-radius:16px;background:var(--card);border:1px solid var(--line);padding:6px 16px">
+<sc-for list="{{ results }}" as="item" hint-placeholder-count="4">
+<div style="display:flex;gap:14px;align-items:flex-start;padding:14px 12px;margin:0 -12px;border-radius:12px;box-shadow:inset 0 -1px 0 var(--line);transition:background .3s,transform .3s cubic-bezier(.2,.7,.2,1)" style-hover="background:rgba(179,18,28,.06);transform:translateX(3px)">
+<div style="flex:1;min-width:0">
+<div style="font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px">{{ item.catLabel }}</div>
+<div style="font-family:Oswald,sans-serif;font-weight:600;font-size:16px;letter-spacing:.01em;text-transform:uppercase;line-height:1.15">{{ item.n }}</div>
+<p style="margin:5px 0 0;font-size:13px;line-height:1.45;color:var(--muted);text-wrap:pretty">{{ item.d }}</p>
+</div>
+<div style="text-align:right">
+<div style="font-family:Oswald,sans-serif;font-weight:700;font-size:17px;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums">{{ item.priceLabel }}</div>
+<button onClick="{{ item.onAdd }}" style="margin-top:8px;border:1px solid rgba(179,18,28,.4);background:transparent;color:var(--accent);border-radius:99px;padding:6px 11px;font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:all .25s" style-hover="background:var(--accent);color:#fff">{{ t.pick }}</button>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ showBrowse }}" hint-placeholder-val="{{ true }}">
+<section style="padding:22px 14px 0">
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px">
+<h2 style="margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink)">{{ t.theMenu }}</h2>
+<span style="font-size:12px;color:var(--muted)">{{ totalItemsLabel }}</span>
+</div>
+
+<button onClick="{{ openFeature }}" style="position:relative;display:block;width:100%;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;background:var(--card);aspect-ratio:16/10;box-shadow:0 20px 38px -30px rgba(23,17,15,.7);animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .35s cubic-bezier(.2,.7,.2,1)" style-hover="transform:translateY(-3px)">
+<span style="position:absolute;inset:0;background-image:url('https://adresrestaurant.nl/wp-content/uploads/2021/01/882x568_img1.jpg');background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.06)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(23,17,15,.92) 6%,rgba(23,17,15,.22) 62%,rgba(23,17,15,.35) 100%)"></span>
+<span style="position:absolute;top:14px;left:14px;display:inline-flex;padding:8px 12px;border-radius:3px;background:var(--accent);color:#fff;font-family:Oswald,sans-serif;font-weight:500;font-size:9px;letter-spacing:.24em;text-transform:uppercase">{{ t.specialty }}</span>
+<span style="position:absolute;left:0;right:0;bottom:0;padding:18px;display:block">
+<span style="display:block;font-family:Oswald,sans-serif;font-weight:700;font-size:31px;line-height:1;text-transform:uppercase;color:#FFFDF9">{{ feature.nl }}</span>
+<span style="display:flex;align-items:center;gap:10px;margin-top:9px">
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,253,249,.78)">{{ feature.tr }}</span>
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#FF9F9F">{{ feature.countLabel }}</span>
+</span>
+</span>
+</button>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="8">
+<button onClick="{{ c.onOpen }}" style="position:relative;display:flex;flex-direction:column;width:100%;border:1px solid var(--line);padding:0;border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;background:var(--card);box-shadow:0 14px 26px -24px rgba(23,17,15,.6);animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s" style-hover="transform:translateY(-4px);box-shadow:0 22px 34px -24px rgba(179,18,28,.55);border-color:rgba(179,18,28,.4)">
+<span style="position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#F2E7DA">
+<span style="position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 8%,rgba(179,18,28,.18),transparent 62%),repeating-linear-gradient(118deg,rgba(23,17,15,.05) 0 1px,transparent 1px 9px)"></span>
+<sc-if value="{{ c.ghost }}" hint-placeholder-val="{{ false }}">
+<span style="position:absolute;right:4px;bottom:-18px;font-family:Oswald,sans-serif;font-weight:700;font-size:74px;line-height:1;color:rgba(179,18,28,.13)">{{ c.ghost }}</span>
+</sc-if>
+<span style="position:absolute;inset:0;background-image:{{ c.imgCss }};background-size:cover;background-position:center;transition:transform .9s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.07)"></span>
+</span>
+<span style="display:block;padding:12px 13px 13px">
+<span style="display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:5px">{{ c.tr }}</span>
+<span style="display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:17px;line-height:1.08;text-transform:uppercase;color:var(--ink)">{{ c.nl }}</span>
+<span style="display:flex;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)">
+<span style="font-size:11.5px;color:var(--muted)">{{ c.countLabel }}</span>
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:13px;color:var(--accent)">→</span>
+</span>
+</span>
+</button>
+</sc-for>
+</div>
+
+<div style="margin-top:30px;position:relative;overflow:hidden;border-radius:14px;background:#0A0A0B;box-shadow:0 18px 34px -26px rgba(23,17,15,.9)">
+<div style="background:#FFFFFF;padding:9px 17px">
+<p style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:#0A0A0B">{{ t.houseTapasTitle }}</p>
+</div>
+<div style="position:relative;padding:14px 17px 15px">
+<span style="position:absolute;top:0;bottom:0;width:70px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.09),transparent);animation:sweep 5s linear infinite"></span>
+<p style="margin:0;position:relative;font-size:13px;line-height:1.55;color:#FFFFFF">{{ t.houseTapasBody }}</p>
+</div>
+</div>
+</section>
+</sc-if>
+
+<footer style="margin:34px 14px 14px;border-radius:20px;background:#0A0A0B;padding:24px 22px 22px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+<img src="uploads/The-Adress-logo-wit.png" alt="The Address" style="height:40px;width:auto;display:block;flex:none">
+<p style="margin:0;flex:1;min-width:190px;font-size:13px;line-height:1.7;color:rgba(255,255,255,.72);text-align:right">Slotermeerlaan 111, 1063 JN Amsterdam<br>{{ t.hours }}<br><a href="tel:0207231962" style="color:#fff">020 723 1962</a> · <a href="mailto:info@adresrestaurant.nl" style="color:#fff">info@adresrestaurant.nl</a></p>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)">
+<div style="display:flex;gap:9px">
+<a href="https://www.instagram.com/theaddressrestaurant/" target="_blank" aria-label="Instagram" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#fff;transition:all .25s" style-hover="background:var(--accent);border-color:var(--accent)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+</a>
+<a href="https://adresrestaurant.nl/" target="_blank" aria-label="Website" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#fff;transition:all .25s" style-hover="background:var(--accent);border-color:var(--accent)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.6 2.9 2.6 15.1 0 18M12 3c-2.6 2.9-2.6 15.1 0 18"></path></svg>
+</a>
+<a href="tel:0207231962" aria-label="Bel" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.2);color:#fff;transition:all .25s" style-hover="background:var(--accent);border-color:var(--accent)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.2 3.5h3l1.4 3.6-2 1.4a12 12 0 0 0 5.4 5.4l1.4-2 3.6 1.4v3a1.9 1.9 0 0 1-2.1 1.9A15.6 15.6 0 0 1 4.3 5.6 1.9 1.9 0 0 1 6.2 3.5Z"></path></svg>
+</a>
+</div>
+<a href="https://adresrestaurant.nl/reserveer-een-tafel/" target="_blank" style="font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--accent);padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:99px;transition:all .25s" style-hover="background:#fff;color:#0A0A0B">{{ t.reserve }}</a>
+</div>
+<p style="margin:16px 0 0;font-size:11px;color:rgba(255,255,255,.38)">{{ t.priceNote }}</p>
+</footer>
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="height:78px"></div>
+</sc-if>
+
+</div>
+</div>
+
+<sc-if value="{{ activeCat }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;animation:panelIn .4s cubic-bezier(.2,.7,.2,1) both">
+<div style="max-width:430px;margin:0 auto;padding-bottom:140px;position:relative">
+
+<div style="position:relative;height:168px;overflow:hidden">
+<span style="position:absolute;inset:0;background:#F2E7DA"></span>
+<span style="position:absolute;inset:0;background-image:{{ activeCat.imgCss }};background-size:cover;background-position:center;animation:kenburns 24s ease-in-out infinite alternate"></span>
+<span style="position:absolute;inset:0;background:radial-gradient(120% 100% at 72% 0%,rgba(179,18,28,.2),transparent 62%),repeating-linear-gradient(118deg,rgba(23,17,15,.05) 0 1px,transparent 1px 9px)"></span>
+<span style="position:absolute;inset:0;background:linear-gradient(0deg,var(--paper) 3%,rgba(251,246,239,.55) 55%,rgba(251,246,239,.12))"></span>
+</div>
+
+<div style="position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:11px 16px;margin-top:-56px;background:linear-gradient(180deg,rgba(251,246,239,.96),rgba(251,246,239,.7) 78%,rgba(251,246,239,0));backdrop-filter:blur(10px)">
+<button onClick="{{ closeCat }}" style="display:flex;align-items:center;gap:8px;border:0;background:var(--accent);color:#fff;border-radius:99px;padding:10px 15px;font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 20px -12px rgba(179,18,28,.9);transition:all .25s" style-hover="background:var(--ink)">← {{ t.back }}</button>
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)">{{ activeCat.tr }}</span>
+</div>
+
+<div style="padding:10px 22px 0">
+<span style="display:inline-block;background:var(--accent);padding:8px 15px 9px;border-radius:3px">
+<span style="font-family:Oswald,sans-serif;font-weight:700;font-size:27px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#FFFDF9">{{ activeCat.nl }}</span>
+</span>
+<div style="height:2px;background:var(--accent);margin:16px 0 0;max-width:78%"></div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:11px">
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)">{{ activeCat.countLabel }}</span>
+<span style="width:4px;height:4px;border-radius:99px;background:rgba(179,18,28,.5)"></span>
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums">{{ activeCat.rangeLabel }}</span>
+</div>
+<sc-if value="{{ activeCat.note }}" hint-placeholder-val="{{ false }}">
+<p style="margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);border-left:2px solid var(--accent);padding:2px 0 2px 11px">{{ activeCat.note }}</p>
+</sc-if>
+</div>
+
+<div style="position:relative;padding:14px 22px 0 40px">
+<span style="position:absolute;left:14px;top:40px;font-family:Oswald,sans-serif;font-weight:500;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:rgba(179,18,28,.55);writing-mode:vertical-rl;text-orientation:mixed">{{ t.restaurant }}</span>
+<sc-for list="{{ activeCat.groups }}" as="g" hint-placeholder-count="2">
+<div style="margin-bottom:24px">
+<sc-if value="{{ g.label }}" hint-placeholder-val="{{ true }}">
+<div style="position:sticky;top:56px;z-index:6;display:flex;align-items:center;gap:11px;padding:10px 0 8px;background:linear-gradient(180deg,var(--paper) 66%,rgba(251,246,239,.82));backdrop-filter:blur(8px)">
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink);white-space:nowrap">{{ g.label }}</span>
+<span style="flex:1;height:1px;background:linear-gradient(90deg,rgba(179,18,28,.55),rgba(23,17,15,.08))"></span>
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums">{{ g.countLabel }}</span>
+</div>
+</sc-if>
+<sc-for list="{{ g.items }}" as="item" hint-placeholder-count="5">
+<div style="position:relative;display:flex;gap:14px;align-items:flex-start;padding:var(--pad) 12px;margin:0 -12px;border-radius:13px;box-shadow:inset 0 -1px 0 var(--line);transition:background .3s,transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s" style-hover="background:var(--card);transform:translateX(4px);box-shadow:inset 3px 0 0 var(--accent),0 14px 26px -22px rgba(23,17,15,.7)">
+<sc-if value="{{ item.hasQ }}" hint-placeholder-val="{{ false }}">
+<span style="position:absolute;inset:0;border-radius:13px;background:rgba(179,18,28,.08);box-shadow:inset 3px 0 0 var(--accent);pointer-events:none"></span>
+</sc-if>
+<div style="position:relative;flex:1;min-width:0">
+<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:17px;line-height:1.12;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)">{{ item.n }}</span>
+<sc-if value="{{ item.tag }}" hint-placeholder-val="{{ false }}">
+<span style="flex:none;font-family:Oswald,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;padding:4px 7px;border-radius:3px;background:rgba(179,18,28,.1);border:1px solid rgba(179,18,28,.35);color:var(--accent)">{{ item.tag }}</span>
+</sc-if>
+</div>
+<sc-if value="{{ item.d }}" hint-placeholder-val="{{ true }}">
+<p style="margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty;max-width:36ch">{{ item.d }}</p>
+</sc-if>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:9px">
+<span style="font-family:Oswald,sans-serif;font-weight:700;font-size:19px;line-height:1;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums">{{ item.priceLabel }}<span style="font-family:Jost,sans-serif;font-size:10.5px;font-weight:500;color:var(--muted)"> {{ item.u }}</span></span>
+<sc-if value="{{ item.noQ }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ item.onAdd }}" style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:99px;border:1px solid rgba(179,18,28,.35);background:transparent;color:var(--accent);font-size:16px;line-height:1;cursor:pointer;transition:all .25s" style-hover="background:var(--accent);border-color:var(--accent);color:#fff">+</button>
+</sc-if>
+<sc-if value="{{ item.hasQ }}" hint-placeholder-val="{{ false }}">
+<span style="display:flex;align-items:center;gap:2px;border-radius:99px;background:var(--accent);padding:3px;box-shadow:0 10px 18px -12px rgba(179,18,28,.9)">
+<button onClick="{{ item.onDec }}" style="width:24px;height:24px;border:0;background:rgba(0,0,0,.16);color:#fff;border-radius:99px;font-size:14px;line-height:1;cursor:pointer">−</button>
+<span style="min-width:18px;text-align:center;font-family:Oswald,sans-serif;font-weight:600;font-size:13px;color:#fff">{{ item.q }}</span>
+<button onClick="{{ item.onAdd }}" style="width:24px;height:24px;border:0;background:rgba(0,0,0,.16);color:#fff;border-radius:99px;font-size:14px;line-height:1;cursor:pointer">+</button>
+</span>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+
+<button onClick="{{ goNext }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 10px;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;transition:all .3s" style-hover="border-color:var(--accent);transform:translateY(-2px)">
+<span>
+<span style="display:block;font-family:Oswald,sans-serif;font-weight:500;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">{{ t.next }}</span>
+<span style="display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:18px;text-transform:uppercase">{{ nextLabel }}</span>
+</span>
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:16px;color:var(--accent)">→</span>
+</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:70;padding:12px 14px 18px;background:linear-gradient(0deg,var(--paper) 42%,rgba(251,246,239,0));animation:sheetUp .35s cubic-bezier(.2,.7,.2,1) both">
+<button onClick="{{ toggleSel }}" style="display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:402px;margin:0 auto;padding:14px 16px;border-radius:16px;border:0;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 22px 38px -20px rgba(179,18,28,.85);transition:filter .25s" style-hover="filter:brightness(1.08)">
+<span style="display:flex;align-items:center;gap:11px">
+<span style="display:flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:99px;background:rgba(0,0,0,.2);font-family:Oswald,sans-serif;font-weight:600;font-size:13px">{{ selCount }}</span>
+<span style="font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase">{{ t.mySelection }}</span>
+</span>
+<span style="display:flex;align-items:center;gap:10px;font-family:Oswald,sans-serif;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums">{{ selTotal }}<span style="font-size:12px;opacity:.85">{{ selChevron }}</span></span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ selOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:80;background:rgba(23,17,15,.42);backdrop-filter:blur(5px);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .25s both">
+<div style="width:100%;max-width:430px;max-height:86vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px 30px;animation:sheetUp .4s cubic-bezier(.2,.7,.2,1) both;box-shadow:0 -20px 50px -30px rgba(23,17,15,.6)">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px">
+<div>
+<h3 style="margin:0;font-family:Oswald,sans-serif;font-weight:700;font-size:23px;text-transform:uppercase;letter-spacing:.02em">{{ t.mySelection }}</h3>
+<p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">{{ t.selectionHint }}</p>
+</div>
+<button onClick="{{ toggleSel }}" style="border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;width:32px;height:32px;font-size:16px;line-height:1;cursor:pointer;flex:none;transition:all .25s" style-hover="background:var(--accent);border-color:var(--accent);color:#fff">×</button>
+</div>
+<sc-for list="{{ selItems }}" as="s" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)">
+<div style="flex:1;min-width:0">
+<div style="font-family:Oswald,sans-serif;font-weight:500;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px">{{ s.catLabel }}</div>
+<div style="font-family:Oswald,sans-serif;font-weight:600;font-size:15px;letter-spacing:.01em;text-transform:uppercase">{{ s.n }}</div>
+</div>
+<span style="display:flex;align-items:center;gap:2px;border-radius:99px;border:1px solid var(--line);padding:3px">
+<button onClick="{{ s.onDec }}" style="width:24px;height:24px;border:0;background:transparent;color:var(--ink);border-radius:99px;font-size:14px;line-height:1;cursor:pointer">−</button>
+<span style="min-width:18px;text-align:center;font-family:Oswald,sans-serif;font-weight:600;font-size:13px">{{ s.q }}</span>
+<button onClick="{{ s.onAdd }}" style="width:24px;height:24px;border:0;background:transparent;color:var(--ink);border-radius:99px;font-size:14px;line-height:1;cursor:pointer">+</button>
+</span>
+<span style="min-width:64px;text-align:right;font-family:Oswald,sans-serif;font-weight:700;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums">{{ s.lineLabel }}</span>
+</div>
+</sc-for>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:2px solid var(--accent)">
+<span style="font-family:Oswald,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)">{{ t.totalLabel }}</span>
+<span style="font-family:Oswald,sans-serif;font-weight:700;font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums">{{ selTotal }}</span>
+</div>
+<div style="display:flex;gap:10px;margin-top:16px">
+<button onClick="{{ clearSel }}" style="flex:none;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:Oswald,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .25s" style-hover="border-color:var(--accent);color:var(--accent)">{{ t.clear }}</button>
+<button onClick="{{ toggleSel }}" style="flex:1;padding:14px 16px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-family:Oswald,sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:filter .25s" style-hover="filter:brightness(1.1)">{{ t.keepChoosing }}</button>
+</div>
+<p style="margin:14px 0 0;font-size:11.5px;line-height:1.5;color:rgba(23,17,15,.4)">{{ t.selectionNote }}</p>
+</div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:430,&quot;height&quot;:932},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#B3121C&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;#B3121C&quot;,&quot;#D81E28&quot;,&quot;#E8452E&quot;,&quot;#8E0E17&quot;],&quot;section&quot;:&quot;Merk&quot;},&quot;density&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;comfortable&quot;,&quot;options&quot;:[&quot;comfortable&quot;,&quot;compact&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kaart&quot;},&quot;showSelection&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Kaart&quot;}}">
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    let sel = {}, lang = 'nl';
+    try { sel = JSON.parse(localStorage.getItem('address-qr-selection') || '{}') || {}; } catch(e) {}
+    try { lang = localStorage.getItem('address-qr-lang') === 'en' ? 'en' : 'nl'; } catch(e) {}
+    this.state = { cat: null, q: '', sel, selOpen: false, lang };
+  }
+
+  ui = {
+    nl: { call:'Bel', book:'Reserveer', heroLine1:'Barbecue', heroLine2:'op tafel',
+      heroBody:'Kies uw verse ingrediënten en grill ze zelf, precies zoals u wilt. Authentiek Turks, elke dag van 09.00 tot 01.00.',
+      tag1:'Halal', tag2:'Open buffet ontbijt', tag3:'Tafelgrill',
+      search:'Zoek een gerecht, kebab, baklava…', theMenu:'De kaart', specialty:'Onze specialiteit',
+      pick:'Kies', next:'Volgende', back:'Kaart', items:'items', item:'item',
+      houseTapasTitle:'Tapas van het huis', houseTapasBody:'Bij een bestelling van € 20 of meer krijgt u een tapas van het huis.',
+      amount:'Aantal', range:'Prijsrange', restaurant:'Restaurant',
+      mySelection:'Mijn selectie', selectionHint:'Toon deze lijst aan de bediening — wij zetten uw grill klaar.',
+      totalLabel:'Indicatie totaal', clear:'Leegmaken', keepChoosing:'Verder kiezen',
+      selectionNote:'Indicatie — bij grilltafels wordt de BBQ-Tafel Tapas Mix (€ 19,50) automatisch toegevoegd.',
+      hours:'Maandag t/m zondag 09.00 – 01.00', priceNote:"Prijzen in euro's, inclusief btw. Wijzigingen voorbehouden.",
+      subtitle:'Café & Restaurant', dishesDrinks:'gerechten & dranken',
+      resultsFor:'resultaten voor', noResults:'Geen resultaten — probeer “kebab”, “baklava” of “mojito”',
+      reserve:'Reserveren' },
+    en: { call:'Call', book:'Book', heroLine1:'Barbecue', heroLine2:'at your table',
+      heroBody:'Pick your fresh ingredients and grill them yourself, exactly the way you like. Authentic Turkish, every day from 09:00 to 01:00.',
+      tag1:'Halal', tag2:'Open buffet breakfast', tag3:'Table grill',
+      search:'Search a dish, kebab, baklava…', theMenu:'The menu', specialty:'Our specialty',
+      pick:'Add', next:'Next', back:'Menu', items:'items', item:'item',
+      houseTapasTitle:'Tapas on the house', houseTapasBody:'Spend € 20 or more and receive a complimentary tapas from the house.',
+      amount:'Dishes', range:'Price range', restaurant:'Restaurant',
+      mySelection:'My selection', selectionHint:'Show this list to your server — we will fire up your grill.',
+      totalLabel:'Estimated total', clear:'Clear', keepChoosing:'Keep browsing',
+      selectionNote:'Estimate — for grill tables the BBQ Table Tapas Mix (€ 19.50) is added automatically.',
+      hours:'Monday to Sunday 09:00 – 01:00', priceNote:'Prices in euros, VAT included. Subject to change.',
+      subtitle:'Café & Restaurant', dishesDrinks:'dishes & drinks',
+      resultsFor:'results for', noResults:'No results — try “kebab”, “baklava” or “mojito”',
+      reserve:'Reservations' }
+  };
+
+  catEN = {
+    'Tafelbarbecue':'Table Barbecue', 'Uit de vitrine':'From the Display', 'Hoofdgerechten':'Main Courses',
+    'Burgers':'Burgers', 'Koude tapas':'Cold Tapas', 'Warme tapas & snacks':'Hot Tapas & Snacks',
+    'Salades':'Salads', 'Soepen':'Soups', 'Bijgerechten':'Side Dishes', 'Desserts':'Desserts',
+    'Mocktails & shakes':'Mocktails & Shakes', 'Koude dranken':'Cold Drinks', 'Warme dranken':'Hot Drinks',
+    'Şişler · Spiesjes':'Şişler · Skewers', 'Adetler · Per stuk':'Adetler · Per piece',
+    'Aan de grilltafel':'At the grill table', 'Per stuk':'Per piece', 'Wagyu Premium':'Wagyu Premium',
+    'Om te delen':'To share', 'Aperatif Snacks':'Aperitif Snacks', 'Warme tapas':'Hot tapas',
+    'Uit de keuken':'From the kitchen', 'Uit de vitrine ':'From the display',
+    'Mojito’s — alcoholvrij':'Mojitos — alcohol free', 'Smoothies':'Smoothies',
+    'Milkshakes & frappuccino':'Milkshakes & frappuccino', 'Koffie':'Coffee', 'Thee & chocolade':'Tea & chocolate',
+    'HOT':'HOT', 'STANDAARD':'INCLUDED', 'POPULAIR':'POPULAR', 'VEGGIE':'VEGGIE', 'DELEN':'TO SHARE', 'HUIS':'HOUSE'
+  };
+
+  descEN = {
+    'Hete gekruide lams- / rundergehakt spies':'Spicy minced lamb & beef skewer',
+    'Gekruide lams- / rundergehakt spies':'Seasoned minced lamb & beef skewer',
+    'Gemarineerde kipvleugels spies':'Marinated chicken wing skewer',
+    'Gemarineerde kipfilet spies':'Marinated chicken fillet skewer',
+    'Lamsshashlick spies':'Lamb shashlik skewer', 'Kalfsshashlick spies':'Veal shashlik skewer',
+    'Lever spies':'Liver skewer', 'İnegöl gekruid lams- / rundergehakt':'İnegöl seasoned minced lamb & beef',
+    'Gekruid lams- / rundergehakt':'Seasoned minced lamb & beef',
+    'Gekruid lams- / rundergehakt met kaas':'Seasoned minced lamb & beef with cheese',
+    'Halve Turkse worst':'Half Turkish sausage', 'Runder merguez':'Beef merguez',
+    'Gemarineerde kipfilet':'Marinated chicken fillet', 'Gemarineerde kipkotelet':'Marinated chicken chop',
+    'Een mix van koude tapas, salade, friet en brood':'A mix of cold tapas, salad, fries and bread',
+    'Kies uw vlees uit de vitrine — prijzen per stuk, klaar voor de grill.':'Choose your meat from the display — priced per piece, ready for the grill.',
+    'Alle grilltafels worden standaard geserveerd met de BBQ-Tafel Tapas Mix. Deze wordt automatisch toegevoegd aan uw bestelling.':'Every grill table is served with the BBQ Table Tapas Mix as standard. It is added to your order automatically.',
+    'Alle hoofdgerechten worden geserveerd met gegrilde groente en friet.':'All main courses are served with grilled vegetables and fries.',
+    'Bij een bestelling van € 20 of meer krijgt u een tapas van het huis.':'Spend € 20 or more and receive a complimentary tapas from the house.',
+    'Lamskoteletjes':'Lamb chops', 'Speciale lamsbiefstuk':'Special lamb steak', 'Ossenhaas':'Beef tenderloin',
+    'Lamsrack':'Rack of lamb', 'Entrecote':'Entrecôte', 'Lamshaas':'Lamb tenderloin', 'Ribeye':'Ribeye',
+    'T-Bone':'T-bone', 'Premium wagyu — per kilo':'Premium wagyu — per kilo',
+    'Kebab ingerold in lavasbrood':'Kebab rolled in lavash bread',
+    'Hete gekruide lams- / rundergehakt':'Spicy minced lamb & beef',
+    'Lamskoteletjes, köfte, kip grill, entrecote':'Lamb chops, köfte, grilled chicken, entrecôte',
+    'Köfte, lamskoteletjes, lamsshashlick, gemarineerde kipfilet, rijst, friet, salade en gegrilde groente':'Köfte, lamb chops, lamb shashlik, marinated chicken fillet, rice, fries, salad and grilled vegetables',
+    '100 % Angus':'100% Angus', 'Grilled kipburger':'Grilled chicken burger', '100 % rundergehakt':'100% minced beef',
+    'Vegetarische burger':'Vegetarian burger',
+    'Tapenade van paprika, groene peper, peterselie en ui':'Tapenade of bell pepper, green pepper, parsley and onion',
+    'Roomyoghurt met knoflook en tijm':'Creamy yoghurt with garlic and thyme',
+    'Versgegrilde paprika’s met walnoten':'Freshly grilled peppers with walnuts',
+    'Aubergine, koriander, komijn, knoflook, citroen en tahin':'Aubergine, coriander, cumin, garlic, lemon and tahini',
+    'Gebakken aubergine met tomatensaus':'Fried aubergine in tomato sauce',
+    'Pasta van kikkererwten, sesamzaadpasta, citroen, knoflook, komijn en kruiden':'Chickpea purée with tahini, lemon, garlic, cumin and herbs',
+    'Turkse witte bonensalade':'Turkish white bean salad',
+    'Yoghurt met knoflook en komkommer':'Yoghurt with garlic and cucumber',
+    'Uien met sumak':'Onions with sumac', 'Turkse tafelzuren':'Turkish pickles',
+    'Een mix van koude Turkse tapas':'A mix of cold Turkish tapas',
+    'Deegrol gevuld met feta kaas':'Pastry roll filled with feta cheese',
+    'Gepaneerde gebakken kipfilet met samurai saus':'Breaded chicken fillet with samurai sauce',
+    'Een mix van snacks':'A mix of snacks', 'Gefrituurde calamaris met mayonaise':'Fried calamari with mayonnaise',
+    'Kaassoufflés — 6 stuks':'Cheese soufflés — 6 pieces', '6 stuks':'6 pieces',
+    'Champignons met kaas':'Mushrooms with cheese', 'Asperges':'Asparagus', 'Halloumi kaas':'Halloumi cheese',
+    'Gegrilde aubergine':'Grilled aubergine', 'Bulgurkroket gevuld met gehakt':'Bulgur croquette filled with minced meat',
+    'Fijngesneden herdersalade met tomaat, komkommer, uien, groene peper en peterselie':'Finely chopped shepherd’s salad with tomato, cucumber, onion, green pepper and parsley',
+    'Salade met tomaat en kruiden, feta kaas met walnoten':'Salad with tomato and herbs, feta cheese and walnuts',
+    'Seizoenssalade':'Seasonal salad', 'Caesar salade':'Caesar salad', 'Tonijnsalade':'Tuna salad',
+    'Linzensoep':'Lentil soup', 'Lamsvleessoep':'Lamb soup', 'Rijst':'Rice', 'Friet':'Fries',
+    'Cajun wedges':'Cajun wedges', 'Bulgur rijst':'Bulgur',
+    'Warme chocoladesoufflé met vanille-ijs':'Warm chocolate soufflé with vanilla ice cream',
+    'In de oven gebakken engelenhaarnestjes gevuld met mozzarella, afgeblust met honingsiroop':'Oven-baked shredded pastry filled with mozzarella, finished with honey syrup',
+    'Laagjes filodeeg gevuld met pistache, afgeblust met honingsiroop':'Layers of filo pastry filled with pistachio, finished with honey syrup',
+    'Ragfijn deeg gevuld met pistache, gezoet met honingsiroop':'Paper-thin pastry filled with pistachio, sweetened with honey syrup',
+    'Turkse rijstpudding':'Turkish rice pudding', 'Gekaramelliseerde Turkse melkpudding':'Caramelised Turkish milk pudding',
+    'IJs — 3 bolletjes, keuze uit chocolade, aardbei, vanille en banaan':'Ice cream — 3 scoops: chocolate, strawberry, vanilla or banana',
+    'IJstaart':'Ice cream cake', 'Baskische cheesecake':'Basque cheesecake', 'Drie-melken cake':'Three-milk cake',
+    'Turkse thee, klein':'Turkish tea, small', 'Turkse thee, groot':'Turkish tea, large'
+  };
+
+  itemEN = {
+    'Address Special · 2 personen':'Address Special · 2 people', 'Address Special · 3 personen':'Address Special · 3 people',
+    'Fruitschaal · 2 personen':'Fruit platter · 2 people', 'Fruitschaal · 3 personen':'Fruit platter · 3 people',
+    'Fruitschaal · 4 personen':'Fruit platter · 4 people', 'Kasap Sucuk ½':'Kasap Sucuk ½',
+    'Warme Chocolademelk':'Hot Chocolate', 'Munt thee':'Mint Tea', 'Gemberthee':'Ginger Tea',
+    'Theezakjes':'Tea Bags', 'Koffie Verkeerd':'Café au Lait', 'Turkse Koffie':'Turkish Coffee',
+    'Dubbele Espresso':'Double Espresso', 'Chocolademelk':'Chocolate Milk', 'Appelsap / Ayran':'Apple Juice / Ayran',
+    'Spa Blauw / Rood':'Spa Still / Sparkling', 'Spa Blauw Groot':'Spa Still Large', 'Spa Rood Groot':'Spa Sparkling Large',
+    'Aardbei Mojito':'Strawberry Mojito', 'Munt Mojito':'Mint Mojito', 'Watermeloen Mojito':'Watermelon Mojito',
+    'Aardbei Smoothie':'Strawberry Smoothie', 'Aardbei Milkshake':'Strawberry Milkshake',
+    'Chocolade Milkshake':'Chocolate Milkshake', 'Pistache Milkshake':'Pistachio Milkshake',
+    'Vanille Milkshake':'Vanilla Milkshake', 'Vanille Frappuccino':'Vanilla Frappuccino',
+    'IJs Frappuccino Caramel':'Iced Caramel Frappuccino', 'Cheesecake Framboos / Lemon':'Cheesecake Raspberry / Lemon'
+  };
+
+  cats = [
+    { id:'bbq', tr:'Izgara · Şişler', nl:'Tafelbarbecue', img:'https://adresrestaurant.nl/wp-content/uploads/2021/01/882x568_img1.jpg', ghost:'BBQ',
+      note:'Alle grilltafels worden standaard geserveerd met de BBQ-Tafel Tapas Mix. Deze wordt automatisch toegevoegd aan uw bestelling.',
+      groups:[
+        { label:'Şişler · Spiesjes', items:[
+          ['Adana Kebab','Hete gekruide lams- / rundergehakt spies','11,99','HOT'],
+          ['Urfa Kebab','Gekruide lams- / rundergehakt spies','11,99'],
+          ['Kanat Şiş','Gemarineerde kipvleugels spies','11,99'],
+          ['Tavuk Şiş','Gemarineerde kipfilet spies','11,99'],
+          ['Kuzu Şiş','Lamsshashlick spies','12,99'],
+          ['Dana Şiş','Kalfsshashlick spies','12,99'],
+          ['Çiğer Şiş','Lever spies','14,99']
+        ]},
+        { label:'Adetler · Per stuk', items:[
+          ['İnegöl Köfte','İnegöl gekruid lams- / rundergehakt','2,50'],
+          ['Izgara Köfte','Gekruid lams- / rundergehakt','3,50'],
+          ['Kaşarlı Köfte','Gekruid lams- / rundergehakt met kaas','3,99'],
+          ['Kasap Sucuk ½','Halve Turkse worst','6,99'],
+          ['Dana Merguez Sosis','Runder merguez','1,99'],
+          ['Tavuk Göğsü','Gemarineerde kipfilet','5,99'],
+          ['Tavuk Pirzola','Gemarineerde kipkotelet','5,99']
+        ]},
+        { label:'Aan de grilltafel', items:[
+          ['BBQ-Tafel Tapas Mix','Een mix van koude tapas, salade, friet en brood','19,50','STANDAARD']
+        ]}
+      ]},
+    { id:'vitrine', tr:'Vitrinden Seçmeler', nl:'Uit de vitrine', img:'https://adresrestaurant.nl/wp-content/uploads/2021/01/763x648_img1.png', ghost:'V',
+      note:'Kies uw vlees uit de vitrine — prijzen per stuk, klaar voor de grill.',
+      groups:[
+        { label:'Per stuk', items:[
+          ['Kuzu Pirzola','Lamskoteletjes','5,99'],
+          ['Kuzu Külbastı','Speciale lamsbiefstuk','6,99'],
+          ['Dana Bonfile','Ossenhaas','14,99'],
+          ['Kuzu Kafes','Lamsrack','16,99'],
+          ['Antrikot','Entrecote','19,99'],
+          ['Küşleme','Lamshaas','19,99'],
+          ['Ribeye','Ribeye','19,99'],
+          ['T-Kemikli Biftek','T-Bone','19,99']
+        ]},
+        { label:'Wagyu Premium', items:[
+          ['Wagyu Ribeye','Premium wagyu — per kilo','285,00','','/ kg']
+        ]}
+      ]},
+    { id:'hoofd', tr:'Ana Yemekler', nl:'Hoofdgerechten', img:'https://adresrestaurant.nl/wp-content/uploads/2021/01/882x568_img2.jpg', ghost:'H',
+      note:'Alle hoofdgerechten worden geserveerd met gegrilde groente en friet.',
+      groups:[
+        { label:'', items:[
+          ['Beyti Sarma','Kebab ingerold in lavasbrood','21,50'],
+          ['Adana Kebab','Hete gekruide lams- / rundergehakt','19,99','HOT'],
+          ['Izgara Köfte','Gekruid lams- / rundergehakt','19,99'],
+          ['Tavuk Şiş','Gemarineerde kipfilet','19,99'],
+          ['Mix Grill','Lamskoteletjes, köfte, kip grill, entrecote','25,99','POPULAIR'],
+          ['Kuzu Pirzola','Lamskoteletjes','24,99'],
+          ['Dana Bonfilet','Ossenhaas','27,99'],
+          ['Küşleme','Lamshaas','27,99'],
+          ['Ribeye','Ribeye','27,99']
+        ]},
+        { label:'Om te delen', items:[
+          ['Address Special · 2 personen','Köfte, lamskoteletjes, lamsshashlick, gemarineerde kipfilet, rijst, friet, salade en gegrilde groente','52,99','POPULAIR'],
+          ['Address Special · 3 personen','Köfte, lamskoteletjes, lamsshashlick, gemarineerde kipfilet, rijst, friet, salade en gegrilde groente','74,99']
+        ]}
+      ]},
+    { id:'burgers', tr:'Burgerler', nl:'Burgers', img:'uploads/burgers.jpg', ghost:'B',
+      groups:[{ label:'', items:[
+        ['Angus Burger','100 % Angus','20,5'],
+        ['Grilled Chicken Burger','Grilled kipburger','14,5'],
+        ['Hamburger','100 % rundergehakt','15,5'],
+        ['Vegetarian Burger','Vegetarische burger','15,5','VEGGIE']
+      ]}]},
+    { id:'koude-tapas', tr:'Soğuk Meze', nl:'Koude tapas', img:'uploads/cold%20tapas.jpg', ghost:'M',
+      note:'Bij een bestelling van € 20 of meer krijgt u een tapas van het huis.',
+      groups:[{ label:'', items:[
+        ['Antep Ezme','Tapenade van paprika, groene peper, peterselie en ui','6,5','VEGGIE'],
+        ['Haydari','Roomyoghurt met knoflook en tijm','6,5','VEGGIE'],
+        ['Muammara','Versgegrilde paprika’s met walnoten','6,5','VEGGIE'],
+        ['Babagannuş','Aubergine, koriander, komijn, knoflook, citroen en tahin','6,5','VEGGIE'],
+        ['Şakşuka','Gebakken aubergine met tomatensaus','6,5','VEGGIE'],
+        ['Humus','Pasta van kikkererwten, sesamzaadpasta, citroen, knoflook, komijn en kruiden','6,5','VEGGIE'],
+        ['Piyaz','Turkse witte bonensalade','6,5','VEGGIE'],
+        ['Cacık','Yoghurt met knoflook en komkommer','5','VEGGIE'],
+        ['Sumaklı Soğan','Uien met sumak','4,5','VEGGIE'],
+        ['Turşu','Turkse tafelzuren','4','VEGGIE'],
+        ['Soğuk Meze Tepsisi','Een mix van koude Turkse tapas','22,5','DELEN']
+      ]}]},
+    { id:'warme-tapas', tr:'Sıcak Meze', nl:'Warme tapas & snacks', img:'https://adresrestaurant.nl/wp-content/uploads/2021/01/882x568_img3.jpg', ghost:'S',
+      groups:[
+        { label:'Aperatif Snacks', items:[
+          ['Sigara Böreği','Deegrol gevuld met feta kaas','6,5'],
+          ['Çıtır Tavuk Pane','Gepaneerde gebakken kipfilet met samurai saus','11,5'],
+          ['Aperatif Mix','Een mix van snacks','19,5','DELEN'],
+          ['Kalamar','Gefrituurde calamaris met mayonaise','8,5'],
+          ['Peynirli Suflé','Kaassoufflés — 6 stuks','8,5'],
+          ['Bitterballen','6 stuks','8,5']
+        ]},
+        { label:'Warme tapas', items:[
+          ['Kaşarlı Mantar','Champignons met kaas','1,5','','p.st.'],
+          ['Kuşkonmaz','Asperges','1,5','','p.st.'],
+          ['Hellim Peyniri','Halloumi kaas','7'],
+          ['Patlıcan','Gegrilde aubergine','3','','p.st.'],
+          ['İçli Köfte','Bulgurkroket gevuld met gehakt','2,5','','p.st.']
+        ]}
+      ]},
+    { id:'salades', tr:'Salatalar', nl:'Salades', img:'uploads/salade.jpg', ghost:'SA',
+      groups:[{ label:'', items:[
+        ['Çoban Salata','Fijngesneden herdersalade met tomaat, komkommer, uien, groene peper en peterselie','11,5','VEGGIE'],
+        ['Gavurdağı','Salade met tomaat en kruiden, feta kaas met walnoten','12,5','VEGGIE'],
+        ['Mevsim Salata','Seizoenssalade','10,5','VEGGIE'],
+        ['Sezar Salata','Caesar salade','12,5'],
+        ['Niçuaz Salata','Tonijnsalade','13,5']
+      ]}]},
+    { id:'soep', tr:'Çorbalar', nl:'Soepen', img:'uploads/soup.jpg', ghost:'Ç',
+      groups:[{ label:'', items:[
+        ['Mercimek','Linzensoep','5,5','VEGGIE'],
+        ['Kelle-Paça','Lamsvleessoep','6']
+      ]}]},
+    { id:'extras', tr:'Extra’s', nl:'Bijgerechten', img:'uploads/side%20dishes.jpg', ghost:'E',
+      groups:[{ label:'', items:[
+        ['Pirinç Pilavı','Rijst','3','VEGGIE'],
+        ['Patates Kızartması','Friet','3','VEGGIE'],
+        ['Cajun','Cajun wedges','4','VEGGIE'],
+        ['Bulgur Pilavı','Bulgur rijst','3,5','VEGGIE']
+      ]}]},
+    { id:'desserts', tr:'Tatlılar', nl:'Desserts', img:'https://adresrestaurant.nl/wp-content/uploads/2021/01/882x568_img4.jpg', ghost:'T',
+      groups:[
+        { label:'Uit de keuken', items:[
+          ['Sıcak Çikolatalı Suflé','Warme chocoladesoufflé met vanille-ijs','10,5','POPULAIR'],
+          ['Künefe','In de oven gebakken engelenhaarnestjes gevuld met mozzarella, afgeblust met honingsiroop','7,5','POPULAIR'],
+          ['Baklava','Laagjes filodeeg gevuld met pistache, afgeblust met honingsiroop','6'],
+          ['Havuç Dilimi Baklava','Laagjes filodeeg gevuld met pistache, afgeblust met honingsiroop','6,5'],
+          ['Katmer','Ragfijn deeg gevuld met pistache, gezoet met honingsiroop','8,5'],
+          ['Sütlaç','Turkse rijstpudding','6'],
+          ['Kazandibi','Gekaramelliseerde Turkse melkpudding','5,5'],
+          ['Dondurma','IJs — 3 bolletjes, keuze uit chocolade, aardbei, vanille en banaan','5'],
+          ['Casata','IJstaart','8,5']
+        ]},
+        { label:'Uit de vitrine', items:[
+          ['Cheesecake Framboos / Lemon','','7,5'],
+          ['Cheesecake Lotus / Oreo / Toffifee','','7,95'],
+          ['Redvelvet','','7,95'],
+          ['San Sebastian','Baskische cheesecake','7,5'],
+          ['Tiramisu','','7,95'],
+          ['Triliçe','Drie-melken cake','6,5']
+        ]},
+        { label:'Om te delen', items:[
+          ['Fruitschaal · 2 personen','','19,95'],
+          ['Fruitschaal · 3 personen','','29,95'],
+          ['Fruitschaal · 4 personen','','39,95']
+        ]}
+      ]},
+    { id:'bar', tr:'Mojito · Smoothie · Shake', nl:'Mocktails & shakes', img:'uploads/mocktails%20and%20shakes.jpg', ghost:'MO',
+      groups:[
+        { label:'Mojito’s — alcoholvrij', items:[
+          ['Aardbei Mojito','','7,5'],
+          ['Blue Address Mojito','','6,95','HUIS'],
+          ['Bubble Gum Mojito','','6,95'],
+          ['Frozen Fruit','','7,5'],
+          ['Munt Mojito','','6,95'],
+          ['Peach Mojito','','6,95'],
+          ['Pina Colada','','7,5'],
+          ['Pinacolada Mojito','','6,95'],
+          ['Rainbow Mojito','','7,5'],
+          ['RedBull Mojito','','7,5'],
+          ['Watermeloen Mojito','','6,95']
+        ]},
+        { label:'Smoothies', items:[
+          ['Aardbei Smoothie','','6,75'],
+          ['Fruit Mix','','6,75']
+        ]},
+        { label:'Milkshakes & frappuccino', items:[
+          ['Aardbei Milkshake','','6,95'],
+          ['Chocolade Milkshake','','6,95'],
+          ['Pistache Milkshake','','6,95'],
+          ['Vanille Milkshake','','6,95'],
+          ['IJs Frappuccino Caramel','','6,5'],
+          ['Vanille Frappuccino','','6,5']
+        ]}
+      ]},
+    { id:'koud', tr:'Soğuk İçecekler', nl:'Koude dranken', img:'uploads/cold%20drinks.jpg', ghost:'K',
+      groups:[{ label:'', items:[
+        ['Appelsap / Ayran','','3,25'],['Chocolademelk','','3,25'],['Cola / Cola Zero','','3,25'],
+        ['Cream Soda','','3,25'],['Fanta Cassis / Exotic','','3,00'],['Fernandes','','3,25'],
+        ['Ginger Ale','','3,25'],['Hawai','','3,25'],['Ice Tea Green','','3,25'],
+        ['Ice Tea Peach','','3,25'],['Ice Tea Sparkling','','3,25'],['Jus d’orange','','3,25'],
+        ['Poms','','3,00'],['Redbull','','3,95'],['Spa Blauw / Rood','','3,00'],
+        ['Spa Blauw Groot','','6,50'],['Spa Rood Groot','','6,50'],['Sprite','','3,00'],
+        ['Uludağ Beyaz','','3,00'],['Uludağ Portakal','','3,00'],['Kızılay Karpuz Çilek','','3,25'],
+        ['Kızılay Sade / Limon','','2,50'],['Bitter Lemon','','2,50']
+      ]}]},
+    { id:'warm', tr:'Sıcak İçecekler', nl:'Warme dranken', img:'uploads/hot%20drink.jpg', ghost:'W',
+      groups:[
+        { label:'Koffie', items:[
+          ['Espresso','','2,95'],['Dubbele Espresso','','3,75'],['Café Crema','','3,25'],
+          ['Americano','','3,25'],['Koffie Verkeerd','','3,75'],['Cappuccino','','3,75'],
+          ['Latte Macchiato','','3,75'],['Turkse Koffie','','3,00']
+        ]},
+        { label:'Thee & chocolade', items:[
+          ['Küçük Çay','Turkse thee, klein','2'],['Büyük Çay','Turkse thee, groot','3,25'],
+          ['Gemberthee','','3,95'],['Munt thee','','3,50'],['Theezakjes','','2,95'],
+          ['Warme Chocolademelk','','3,50']
+        ]}
+      ]}
+  ];
+
+  heroVideo = React.createRef();
+
+  componentDidMount(){
+    this.applyVars();
+    this.startHero();
+  }
+  startHero(){
+    const el = this.heroVideo.current;
+    if (!el || el._kick) return;
+    el._kick = true;
+    el.muted = true;
+    el.defaultMuted = true;
+    el.volume = 0;
+    el.setAttribute('muted', '');
+    el.addEventListener('volumechange', () => { el.muted = true; el.volume = 0; });
+    const go = () => el.play().catch(() => {});
+    go();
+    el.addEventListener('canplay', go, { once: true });
+  }
+  componentDidUpdate(){
+    this.applyVars();
+    this.startHero();
+    try {
+      localStorage.setItem('address-qr-selection', JSON.stringify(this.state.sel));
+      localStorage.setItem('address-qr-lang', this.state.lang);
+    } catch(e) {}
+  }
+  applyVars(){
+    const r = document.documentElement.style;
+    r.setProperty('--accent', this.props.accentColor || '#B3121C');
+    r.setProperty('--pad', (this.props.density === 'compact' ? 12 : 16) + 'px');
+  }
+
+  isEN(){ return this.state.lang === 'en'; }
+  tc(s){ return this.isEN() && s ? (this.catEN[s] || s) : s; }
+  td(s){ return this.isEN() && s ? (this.descEN[s] || s) : s; }
+  ti(s){ return this.isEN() && s ? (this.itemEN[s] || s) : s; }
+
+  num(p){ return parseFloat(String(p).replace('.','').replace(',','.')) || 0; }
+  money(n){ return '€ ' + n.toFixed(2).replace('.', ','); }
+
+  add(key, meta){
+    this.setState(s => {
+      const sel = Object.assign({}, s.sel);
+      const cur = sel[key];
+      sel[key] = { q: (cur ? cur.q : 0) + 1, n: meta.n, p: meta.p, catLabel: meta.catLabel };
+      return { sel };
+    });
+  }
+  dec(key){
+    this.setState(s => {
+      const sel = Object.assign({}, s.sel);
+      if (!sel[key]) return { sel };
+      if (sel[key].q <= 1) delete sel[key]; else sel[key] = Object.assign({}, sel[key], { q: sel[key].q - 1 });
+      return { sel, selOpen: Object.keys(sel).length ? s.selOpen : false };
+    });
+  }
+
+  decorate(cat){
+    const sel = this.state.sel;
+    const all = cat.groups.reduce((a, g) => a.concat(g.items), []);
+    const nums = all.map(it => this.num(it[2])).filter(n => n > 0 && n < 100);
+    return {
+      id: cat.id, tr: cat.tr, nl: this.tc(cat.nl), img: cat.img, note: this.td(cat.note),
+      imgCss: cat.img ? 'url("' + cat.img + '")' : 'none',
+      countLabel: all.length + ' ' + this.ui[this.state.lang].items,
+      rangeLabel: nums.length ? this.money(Math.min.apply(null, nums)) + ' — ' + this.money(Math.max.apply(null, nums)) : '',
+      groups: cat.groups.map(g => ({
+        label: this.tc(g.label),
+        countLabel: g.items.length + '',
+        items: g.items.map(it => {
+          const key = cat.id + '::' + it[0];
+          const q = sel[key] ? sel[key].q : 0;
+          const meta = { n: this.ti(it[0]), p: it[2], catLabel: this.tc(cat.nl) };
+          return {
+            n: this.ti(it[0]), d: this.td(it[1]) || '', tag: this.tc(it[3]) || '', u: it[4] || '',
+            priceLabel: this.money(this.num(it[2])), q, hasQ: q > 0, noQ: q === 0,
+            onAdd: () => this.add(key, meta), onDec: () => this.dec(key)
+          };
+        })
+      }))
+    };
+  }
+
+  count(cat){ return cat.groups.reduce((n, g) => n + g.items.length, 0); }
+
+  renderVals(){
+    const q = this.state.q.trim().toLowerCase();
+    const active = this.cats.find(c => c.id === this.state.cat);
+    const idx = active ? this.cats.indexOf(active) : -1;
+    const next = idx >= 0 ? this.cats[(idx + 1) % this.cats.length] : null;
+
+    const results = [];
+    if (q) {
+      for (const cat of this.cats) for (const g of cat.groups) for (const it of g.items) {
+        const hay = (it[0] + ' ' + (it[1] || '') + ' ' + this.ti(it[0]) + ' ' + this.td(it[1] || '')).toLowerCase();
+        if (hay.includes(q)) {
+          const key = cat.id + '::' + it[0];
+          const meta = { n: this.ti(it[0]), p: it[2], catLabel: this.tc(cat.nl) };
+          results.push({
+            n: this.ti(it[0]), d: this.td(it[1]) || '', catLabel: this.tc(cat.nl), priceLabel: this.money(this.num(it[2])),
+            onAdd: () => this.add(key, meta)
+          });
+        }
+      }
+    }
+
+    const keys = Object.keys(this.state.sel);
+    let total = 0, count = 0;
+    const selItems = keys.map(k => {
+      const s = this.state.sel[k];
+      const line = this.num(s.p) * s.q;
+      total += line; count += s.q;
+      return {
+        n: s.n, q: s.q, catLabel: s.catLabel, lineLabel: this.money(line),
+        onAdd: () => this.add(k, s), onDec: () => this.dec(k)
+      };
+    });
+
+    const totalItems = this.cats.reduce((n, c) => n + this.count(c), 0);
+
+    const t = this.ui[this.state.lang];
+
+    return {
+      t,
+      heroVideo: this.heroVideo,
+      isNL: this.state.lang === 'nl',
+      isEN: this.state.lang === 'en',
+      setNL: () => this.setState({ lang: 'nl' }),
+      setEN: () => this.setState({ lang: 'en' }),
+      cards: this.cats.slice(1).map(c => ({
+        tr: c.tr, nl: this.tc(c.nl), img: c.img, ghost: c.ghost,
+        imgCss: c.img ? 'url("' + c.img + '")' : 'none',
+        countLabel: this.count(c) + ' ' + (this.count(c) === 1 ? t.item : t.items),
+        onOpen: () => this.setState({ cat: c.id })
+      })),
+      feature: {
+        nl: this.tc(this.cats[0].nl), tr: this.cats[0].tr,
+        countLabel: this.count(this.cats[0]) + ' ' + t.items
+      },
+      openFeature: () => this.setState({ cat: 'bbq' }),
+      closeCat: () => this.setState({ cat: null }),
+      activeCat: active ? this.decorate(active) : null,
+      nextLabel: next ? this.tc(next.nl) : '',
+      goNext: () => { this.setState({ cat: next ? next.id : null }); window.scrollTo(0, 0); },
+      query: this.state.q,
+      onQuery: e => this.setState({ q: e.target.value }),
+      clearQuery: () => this.setState({ q: '' }),
+      hasQuery: q.length > 0,
+      showBrowse: q.length === 0,
+      results,
+      resultLabel: results.length ? results.length + ' ' + t.resultsFor + ' “' + this.state.q.trim() + '”' : t.noResults,
+      totalItemsLabel: totalItems + ' ' + t.dishesDrinks,
+      hasSel: count > 0 && this.props.showSelection !== false,
+      selCount: count,
+      selTotal: this.money(total),
+      selItems,
+      selOpen: this.state.selOpen && count > 0,
+      selChevron: this.state.selOpen ? '▾' : '▴',
+      toggleSel: () => this.setState(s => ({ selOpen: !s.selOpen })),
+      clearSel: () => this.setState({ sel: {}, selOpen: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
