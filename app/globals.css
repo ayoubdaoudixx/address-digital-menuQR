@@ -1,0 +1,108 @@
+:root {
+  --accent: #B3121C;
+  --paper: #FBF6EF;
+  --card: #FFFFFF;
+  --line: #EADFD2;
+  --ink: #17110F;
+  --muted: #6E635B;
+  --pad: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Jost, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: #17110F; }
+button { font-family: inherit; color: inherit; }
+input { font-family: inherit; }
+::selection { background: var(--accent); color: #fff; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheetUp { from { opacity: 0; transform: translateY(24px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+@keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.15); } }
+@keyframes emberPulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes sweep { from { transform: translateX(-120%); } to { transform: translateX(240%); } }
+
+/* ---- Hover / interaction states (were style-hover attributes in the source design) ---- */
+
+.langBtn { transition: color .2s; }
+.langBtn:hover { color: #fff; }
+
+.bookBtn { transition: all .25s; }
+.bookBtn:hover { background: #fff; color: #0A0A0B; }
+
+.resultRow { transition: background .3s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.resultRow:hover { background: rgba(179,18,28,.06); transform: translateX(3px); }
+
+.pickBtn { transition: all .25s; }
+.pickBtn:hover { background: var(--accent); color: #fff; }
+
+.featureCard { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.featureCard:hover { transform: translateY(-3px); }
+.featureCard .featureImg { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.featureCard:hover .featureImg { transform: scale(1.06); }
+
+.catCard {
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s;
+}
+.catCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 34px -24px rgba(179,18,28,.55);
+  border-color: rgba(179,18,28,.4);
+}
+.catCard .catImg { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.catCard:hover .catImg { transform: scale(1.07); }
+
+.socialBtn { transition: all .25s; }
+.socialBtn:hover { background: var(--accent); border-color: var(--accent); }
+
+.reserveBtn { transition: all .25s; }
+.reserveBtn:hover { background: #fff; color: #0A0A0B; }
+
+.backBtn { transition: all .25s; }
+.backBtn:hover { background: var(--ink); }
+
+.menuRow {
+  transition: background .3s, transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .3s;
+}
+.menuRow:hover {
+  background: var(--card);
+  transform: translateX(4px);
+  box-shadow: inset 3px 0 0 var(--accent), 0 14px 26px -22px rgba(23,17,15,.7);
+}
+
+.addBtn { transition: all .25s; }
+.addBtn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.nextBtn { transition: all .3s; }
+.nextBtn:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.selBar { transition: filter .25s; }
+.selBar:hover { filter: brightness(1.08); }
+
+.closeBtn { transition: all .25s; }
+.closeBtn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.clearBtn { transition: all .25s; }
+.clearBtn:hover { border-color: var(--accent); color: var(--accent); }
+
+.keepBtn { transition: filter .25s; }
+.keepBtn:hover { filter: brightness(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
